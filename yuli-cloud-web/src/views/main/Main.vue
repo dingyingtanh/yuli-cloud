@@ -151,7 +151,7 @@
 
 <script setup>
 import CategoryInfo from "@/js/CategoryInfo"
-import { ref, reactive, getCurrentInstance, nextTick, computed } from "vue"
+import { ref, getCurrentInstance, nextTick, computed, onBeforeUnmount } from "vue"
 import ShareFile from "./ShareFile.vue";
 const { proxy } = getCurrentInstance();
 
@@ -210,6 +210,40 @@ const category = ref("")
 const listLoading = ref(true)
 const loadFailed = ref(false)
 let listRequest = 0
+let transferTimer
+const transferPollDelay = 2000
+
+const scheduleTransferRefresh = (request, params, delay = transferPollDelay) => {
+	const pendingRows = tableData.value.list.filter(row => row.status === 0)
+	if (!pendingRows.length) return
+
+	transferTimer = setTimeout(async () => {
+		const result = await proxy.Request({ url: api.loadDataList, params, showLoading: false, showError: false })
+		if (request !== listRequest) return
+		if (!result) {
+			scheduleTransferRefresh(request, params, Math.min(delay * 2, 30000))
+			return
+		}
+
+		// 只更新转码行，保留表格里的勾选和正在输入的名称。
+		const latestRows = new Map(result.data.list.map(row => [row.fileId, row]))
+		for (const row of pendingRows) {
+			const latest = latestRows.get(row.fileId)
+			if (latest) Object.assign(row, latest)
+		}
+		// 文件已移走或翻出当前页时，待编辑结束再同步分页数据。
+		if (!editing.value && pendingRows.some(row => !latestRows.has(row.fileId))) {
+			loadDataList()
+			return
+		}
+		scheduleTransferRefresh(request, params)
+	}, delay)
+}
+
+onBeforeUnmount(() => {
+	clearTimeout(transferTimer)
+	listRequest++
+})
 
 const emptyMessage = computed(() => {
 	if (loadFailed.value) return "文件列表加载失败"
@@ -231,6 +265,7 @@ const clearSearch = () => {
 
 const loadDataList = async () => {
 	const request = ++listRequest
+	clearTimeout(transferTimer)
 	listLoading.value = true
 	loadFailed.value = false
 	const params = {
@@ -246,8 +281,12 @@ const loadDataList = async () => {
 	editing.value = false
 	selectFileIdList.value = []
 	loadFailed.value = !result
-	if (result) tableData.value = result.data
-	else tableData.value.list = []
+	if (result) {
+		tableData.value = result.data
+		scheduleTransferRefresh(request, params)
+	} else {
+		tableData.value.list = []
+	}
 }
 
 //多选

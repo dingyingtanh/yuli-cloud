@@ -90,7 +90,7 @@ instance.interceptors.response.use(
             }
         }
         
-        return Promise.reject({ showError: true, msg: errorMsg })
+        return Promise.reject({ showError: error.config?.showError ?? true, msg: errorMsg })
     }
 )
 
