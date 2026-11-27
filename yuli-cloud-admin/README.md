@@ -4,7 +4,9 @@
 
 ## 开发与构建
 
-在本目录运行以下命令安装锁定依赖并启动管理端。
+先按[服务端教程](../yuli-cloud-server/README.md)准备一个已注册的开发账号，将它的邮箱加入服务端的 `YULI_ADMIN_EMAILS`。多个邮箱用英文逗号分隔，逗号后不加空格。重启服务端并重新登录，使邮箱配置在新会话中生效。
+
+准备 Node.js 22 和 npm，在本目录运行以下命令安装锁定依赖并启动管理端。
 
 ```sh
 npm ci
@@ -19,6 +21,24 @@ npm run preview
 ```
 
 构建产物在本目录的 `dist/`。预览时在 Vite 打印的地址下打开 `/admin/`。
+
+## 练习：查询一个用户的空间用量
+
+1. 用刚配置的管理员账号登录。后台默认打开「用户文件」，可按文件名搜索，点击目录继续浏览，或点击文件名预览。
+2. 进入「用户管理」，输入开发账号的昵称并点击「查询」。在对应行查看账号状态、已用空间和总空间。需要给测试账号扩容时，「调整空间」接受以 MB 为单位的增减量，例如输入 `100` 表示在现有配额上增加 100 MB。
+3. 打开「系统设置」查看「初始化空间大小」。这里的容量用于新注册用户，刚才查询的已有账号可在「用户管理」单独调整。此页也可维护注册验证邮件的标题和内容，编辑邮件正文时保留 `%s`，服务端发信时会在此处填入验证码。
+
+普通账号会看到「访问受限」，可使用「切换账号」重新登录。如果显示「连接失败」，先检查服务端 8081 端口，再点击「重新验证」。
+
+## 页面与接口
+
+| 浏览器路径 | 对应代码 | 用途 |
+| --- | --- | --- |
+| `/admin/settings/fileList` | [FileList.vue](src/views/admin/FileList.vue) | 查看用户文件、目录和预览 |
+| `/admin/settings/userList` | [UserList.vue](src/views/admin/UserList.vue) | 筛选用户、调整配额、启用或禁用账号 |
+| `/admin/settings/sysSetting` | [SysSetting.vue](src/views/admin/SysSetting.vue) | 读写注册邮件模板和初始空间 |
+
+进入页面时，[路由守卫](src/router/index.js)调用[会话检查](src/utils/session.js)，通过 `/api/getUserInfo` 确认管理员身份。业务页面通过[请求工具](src/utils/Request.js)访问 `/api/admin/` 下的接口，由服务端的 [AdminController](../yuli-cloud-server/src/main/java/com/ding/controller/AdminController.java) 接收。
 
 ## 静态托管
 

@@ -1,29 +1,39 @@
-# 郁离云盘 · yuli-cloud-web
+# 郁离云盘 · 用户网页端
 
-郁离云盘用户网页端，使用 Vue 3 和 Vite。管理员可通过工作台访问独立的[管理端](../yuli-cloud-admin/README.md)。后端联调与三个模块的验证入口见[项目索引](../docs/ai-workflow/README.md)。
+用户在这里管理自己的网盘文件，也可以通过分享链接和提取码查看别人分享的内容。前端使用 Vue 3、Vue Router、Element Plus 和 Vite。
 
-## Recommended IDE Setup
+## 启动网页端
 
-[VSCode](https://code.visualstudio.com/) + [Volar](https://marketplace.visualstudio.com/items?itemName=Vue.volar) (and disable Vetur).
-
-## Customize configuration
-
-See [Vite Configuration Reference](https://vite.dev/config/).
-
-## Project Setup
+先按[服务端教程](../yuli-cloud-server/README.md)启动后端。准备 Node.js 22 和 npm，在本目录打开终端并运行以下命令。
 
 ```sh
-npm install
-```
-
-### Compile and Hot-Reload for Development
-
-```sh
+npm ci
 npm run dev
 ```
 
-### Compile and Minify for Production
+打开[本地网页端](http://localhost:1024/)，如果 1024 端口被占用，以 Vite 打印的地址为准。登录页的图形验证码来自服务端。如果页面能打开但验证码没有显示，先直接访问[服务端验证码](http://localhost:8081/api/checkCode)，再核对开发代理的目标端口。[Vite 配置](vite.config.js)
+
+## 练习：上传、分享并还原一个文件
+
+1. 用开发账号的邮箱、密码和图形验证码登录。首次注册可以点击「注册账号」，填写邮箱并获取邮件验证码；此流程需要服务端配置好 SMTP。
+2. 在「首页 → 全部」点击「新建文件夹」，命名为 `教程`，进入后点击「上传文件」，选择本地一个非空的 `hello.txt`。上传完成后点击文件名，检查预览能否显示文本。
+3. 打开该文件的「操作」菜单，选择「分享」，设置有效期和提取码，生成后点击「复制链接」。在无痕窗口打开复制内容中的网址，输入随附的提取码，验证收件人能看到该文件。
+4. 回到原窗口，在「分享 → 分享记录」中取消这次分享。然后在文件列表中删除测试文件，进入「回收站 → 删除的文件」选择「还原」，回到「首页 → 全部」的**根目录**查看还原结果。
+
+## 从页面找到实现
+
+| 想了解的行为 | 从这里读起 |
+| --- | --- |
+| 登录后如何进入工作台，分享链接如何打开 | [路由表](src/router/index.js)区分登录页、文件分类、我的分享、回收站和分享访问页。 |
+| 上传时浏览器发了什么 | [上传组件](src/views/main/Uploader.vue)计算文件 MD5，按 4 MiB 分片向 `/api/file/uploadFile` 提交。 |
+| 列表如何查询、分享和还原 | [文件列表](src/views/main/Main.vue)管理当前目录和选中项，[分享弹窗](src/views/main/ShareFile.vue)生成链接，[回收站](src/views/recycle/Recycle.vue)发起还原请求。 |
+| 页面里的短路径为何会访问 `/api` | [请求工具](src/utils/Request.js)设置 API 前缀并统一处理响应，开发代理把请求送到服务端。 |
+
+## 构建与本地预览
 
 ```sh
 npm run build
+npm run preview
 ```
+
+构建产物位于本目录的 `dist/`，预览地址以终端输出为准。发布时需要为用户页面配置前端路由回退，并把 `/api/` 转发到服务端。管理员入口和两个前端的托管路径见[管理端教程](../yuli-cloud-admin/README.md#静态托管)。
