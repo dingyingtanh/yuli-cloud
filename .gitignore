@@ -1,0 +1,5 @@
+/yuli-cloud-server/.idea/
+/yuli-cloud-server/target/
+/yuli-cloud-server/logs/
+/yuli-cloud-server/src/main/resources/application.properties
+/yuli-cloud-server/src/main/resources/rebel.xml
