@@ -10,6 +10,8 @@
 | [用户网页端 · yuli-cloud-web](yuli-cloud-web/README.md) | 登录、上传一个文本文件，用提取码分享，再从回收站还原 | `http://localhost:1024/` |
 | [管理端 · yuli-cloud-admin](yuli-cloud-admin/README.md) | 配置管理员账号，登录后台，按昵称查询用户及其空间用量 | `http://localhost:1025/admin/` |
 
+![郁离云盘登录页，左侧可用邮箱、密码和图形验证码登录，也可进入注册](docs/images/web-login.jpg)
+
 ## 第一次在本地运行
 
 1. 按[服务端教程](yuli-cloud-server/README.md)准备已有业务表的 `yuli_cloud` 数据库。仓库没有建表脚本，首次搭建需要从已有项目环境取得匹配的表结构。启动 Redis 和服务端，在浏览器打开验证码地址，看到图片后继续。

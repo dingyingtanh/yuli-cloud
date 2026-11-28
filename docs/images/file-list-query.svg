@@ -1,0 +1,66 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="438" viewBox="0 0 820 438" role="img" aria-labelledby="title desc">
+  <title id="title">打开目录后，文件列表怎样返回网页？</title>
+  <desc id="desc">网页端传入当前目录。服务端从登录会话取得用户标识，以用户、目录和使用中状态为条件，先查询总数，再读取当前页。MySQL 返回记录，服务端将分页列表返回网页端。</desc>
+  <defs>
+    <marker id="request" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M1 1 7 4 1 7" fill="none" stroke="#435fd0" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <marker id="reply" markerWidth="8" markerHeight="8" refX="7" refY="4" orient="auto" markerUnits="userSpaceOnUse">
+      <path d="M1 1 7 4 1 7" fill="none" stroke="#297a71" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+    <style>
+      text {font-family: system-ui, "Microsoft YaHei", "PingFang SC", "Noto Sans CJK SC", sans-serif}
+      .actor {font-size:20px; font-weight:650; fill:#263858}
+      .call {font-size:19px; font-weight:600; fill:#303d59}
+      .detail {font-size:16px; fill:#485976}
+      .reqLine {fill:none; stroke:#435fd0; stroke-width:2.5; marker-end:url(#request)}
+      .repLine {fill:none; stroke:#297a71; stroke-width:2.5; stroke-dasharray:6 4; marker-end:url(#reply)}
+    </style>
+  </defs>
+  <rect x="1" y="1" width="818" height="436" rx="18" fill="#fbfcff" stroke="#cdd6e5" stroke-width="2"/>
+  <path d="M34 31v43" stroke="#496be1" stroke-width="4" stroke-linecap="round"/>
+  <text x="50" y="53" fill="#1c2c49" font-size="28" font-weight="700">打开目录后，文件列表怎样返回网页？</text>
+  <text x="51" y="78" fill="#4b5d78" font-size="16" style="font-family:Consolas, Menlo, monospace">POST /api/file/loadDataList</text>
+
+  <g stroke="#c7cfdf" stroke-width="1.5" stroke-dasharray="3 5">
+    <path d="M108 143v269M410 143v269M712 143v269"/>
+  </g>
+  <g>
+    <rect x="40" y="103" width="136" height="43" rx="10" fill="#edf2ff" stroke="#c4cef3"/>
+    <g transform="translate(58 116)" fill="none" stroke="#4862b7" stroke-width="1.8" stroke-linejoin="round">
+      <rect width="20" height="14" rx="2"/><path d="M0 4h20m-10 10v3m-5 0h10"/>
+    </g>
+    <text x="90" y="132" class="actor">网页端</text>
+
+    <rect x="337" y="103" width="146" height="43" rx="10" fill="#edf2ff" stroke="#c4cef3"/>
+    <g transform="translate(354 114)" fill="none" stroke="#4862b7" stroke-width="1.8" stroke-linejoin="round">
+      <rect x="0" y="0" width="20" height="8" rx="2"/><rect x="0" y="12" width="20" height="8" rx="2"/><path d="M4 4h3m-3 12h3"/>
+    </g>
+    <text x="386" y="132" class="actor">服务端</text>
+
+    <rect x="640" y="103" width="144" height="43" rx="10" fill="#edf6f5" stroke="#b8d4cd"/>
+    <g transform="translate(657 115)" fill="none" stroke="#37756a" stroke-width="1.8">
+      <ellipse cx="10" cy="4" rx="9" ry="3.5"/><path d="M1 4v11c0 5 18 5 18 0V4M1 10c0 4.5 18 4.5 18 0"/>
+    </g>
+    <text x="689" y="132" class="actor">MySQL</text>
+  </g>
+  <g text-anchor="middle">
+    <text x="259" y="182" class="call">传入当前目录</text>
+    <path d="M108 194h299" class="reqLine"/>
+    <circle cx="108" cy="194" r="4.5" fill="#435fd0"/>
+
+    <text x="561" y="231" class="call">先查总数，再分页读取</text>
+    <text x="561" y="255" class="detail">限定当前用户、当前目录和使用中状态</text>
+    <path d="M410 268h299" class="reqLine"/>
+    <circle cx="410" cy="268" r="4.5" fill="#435fd0"/>
+
+    <text x="561" y="305" class="call">返回总数和本页记录</text>
+    <text x="561" y="329" class="detail">文件按最后更新时间倒序排列</text>
+    <path d="M712 342H413" class="repLine"/>
+    <circle cx="712" cy="342" r="4.5" fill="#297a71"/>
+
+    <text x="259" y="378" class="call">返回分页文件列表</text>
+    <path d="M410 391H111" class="repLine"/>
+    <circle cx="410" cy="391" r="4.5" fill="#297a71"/>
+  </g>
+</svg>

@@ -38,6 +38,8 @@ mvn spring-boot:run
 2. 按[用户网页端教程](../yuli-cloud-web/README.md)启动网页并登录。打开浏览器开发者工具的网络面板，进入「首页 → 全部」，找到 `/api/file/loadDataList`。正常响应包含当前用户的分页文件列表，新账号的列表可以为空。
 3. 对照[文件控制器](src/main/java/com/ding/controller/FileInfoController.java)看 `loadDataList` 如何从会话取得用户 ID 并限制查询范围，再沿[文件服务](src/main/java/com/ding/service/impl/FileInfoServiceImpl.java)找到 [FileInfoMapper.xml](src/main/resources/com/ding/mapper/FileInfoMapper.xml) 中对 `tr_file_info` 的查询。列表能返回但文件无法上传时，另查数据目录写权限和剩余配额。
 
+![文件列表查询时序图：网页端传入目录，服务端按当前用户和目录查总数、分页读取使用中的记录，最后将结果返回网页端](../docs/images/file-list-query.svg)
+
 ## 测试与打包
 
 ```sh
